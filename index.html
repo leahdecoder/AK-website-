@@ -124,12 +124,17 @@
 
 </div>
 
-  <script src="https://jsdelivr.net"></script>
 <script>
-  setInterval(() => {
-    confetti({ particleCount: 5, angle: 90, spread: 160, origin: { x: Math.random(), y: -0.1 } });
-  }, 200);
+setInterval(() => {
+  const c = document.createElement('div');
+  c.style.cssText = `position:fixed;top:-10px;left:${Math.random()*100}vw;width:10px;height:10px;background:hsl(${Math.random()*360},100%,50%);pointer-events:none;transition:top 3s linear,transform 3s linear;z-index:9999;`;
+  document.body.appendChild(c);
+  setTimeout(() => { c.style.top = '105vh'; c.style.transform = 'rotate(720deg)'; }, 50);
+  setTimeout(() => c.remove(), 3100);
+}, 150);
 </script>
+
+
   
   </body> 
 </html> 
